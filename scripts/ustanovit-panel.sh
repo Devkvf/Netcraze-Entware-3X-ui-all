@@ -1,8 +1,13 @@
 #!/bin/sh
 # Ставит последний выпуск 3X-UI в Entware на флешке.
-# Запуск уже внутри Entware:
+# Файл на GitHub:
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+# Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
+# Логин root, пароль keenetic.
+#   curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+#   chmod 755 /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh
-#   sh /opt/tmp/ustanovit-panel.sh v3.10.2
+#   sh /opt/tmp/ustanovit-panel.sh v3.13.0
 # Если последний выпуск не встаёт, скрипт печатает список выпусков
 # и спрашивает, какой поставить.
 # На чистой оболочке bash ещё нет: скрипт ставит его и продолжает им.

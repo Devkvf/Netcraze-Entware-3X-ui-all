@@ -1,9 +1,12 @@
 #!/bin/sh
 # Печатает последний выпуск 3X-UI и файл архива для архитектуры роутера.
-# Запуск на компьютере или позже внутри Entware, когда уже есть curl:
-#   scripts/pokazat-vypusk.sh
-#   scripts/pokazat-vypusk.sh aarch64
-#   scripts/pokazat-vypusk.sh mipsel
+# Файл на GitHub:
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/pokazat-vypusk.sh
+# Запуск на компьютере:
+#   curl -fsSL -o /tmp/pokazat-vypusk.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/pokazat-vypusk.sh
+#   chmod 755 /tmp/pokazat-vypusk.sh
+#   sh /tmp/pokazat-vypusk.sh
+#   sh /tmp/pokazat-vypusk.sh aarch64
 
 set -eu
 

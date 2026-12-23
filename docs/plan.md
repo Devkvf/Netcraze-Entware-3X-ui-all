@@ -47,23 +47,25 @@
 
 В корне тома после разметки лежит пустой каталог `lost+found`. Его удаляют, затем создают `install`.
 
-Архив на компьютер приносит `scripts/skachat-ustanovshchik-entware.sh`: по умолчанию в «Загрузки», либо в папку, которую назовёт оператор. На флешку файл переносит сам оператор через веб-интерфейс роутера. Скрипт Entware не устанавливает. Таблица адресов — в [arhitektury.md](arhitektury.md).
+Архив скачивают по прямой ссылке Entware или скриптом [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh) с GitHub: по умолчанию в «Загрузки», либо в папку, которую назовёт оператор. На флешку файл переносит сам оператор через веб-интерфейс роутера. Скрипт Entware не устанавливает. Таблица адресов — в [arhitektury.md](arhitektury.md).
 
 Дальше в веб-интерфейсе открывают OPKG, выбирают эту флешку, отмечают полные права пользователя admin и нажимают «Применить», затем «Сохранить». Журнал установки проходит шаги 1/5 … 5/5. В адресах пакетов видна выбранная архитектура. Если там другая, на флешке чужой установщик: том размечают заново и кладут верный архив.
 
 ## Этап 4. Вход в Entware
 
-Оболочка слушает порт 222. Порт 22 занят прошивкой.
+Оболочка слушает порт 222. Порт 22 занят прошивкой. Логин по умолчанию — `root`, пароль — `keenetic`.
 
 ```bash
+# Войти в оболочку Entware. Порт 222, логин root.
 ssh -p 222 root@192.168.2.1
 ```
 
-После установки логин — `root`, пароль — `keenetic`. Оболочка доступна из сети роутера.
+Оболочка доступна из сети роутера.
 
 После новой разметки флешки ключ порта 222 меняется. На компьютере старую запись убирают и подключаются снова:
 
 ```bash
+# Удалить на компьютере старый ключ порта 222 этого роутера.
 ssh-keygen -R '[192.168.2.1]:222'
 ```
 
@@ -90,15 +92,47 @@ df -h /opt
 
 Первый запуск идёт через `sh`: bash к этому моменту может ещё не стоять. Скрипт ставит bash и продолжает уже им.
 
+Чтобы сам скрипт установки попал на флешку, его скачивают с GitHub уже внутри Entware. На свежей оболочке сначала ставят сертификаты и `curl`:
+
+```bash
+# Обновить список пакетов Entware.
+opkg update
+
+# Поставить сертификаты и curl, чтобы роутер мог скачать файлы с GitHub.
+opkg install ca-certificates curl
+
+# Создать временную папку на флешке.
+mkdir -p /opt/tmp
+
+# Скачать с GitHub скрипт установки панели.
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+
+# Скачать с GitHub скрипт обновления панели.
+curl -fsSL -o /opt/tmp/obnovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+
+# Разрешить запуск обоих файлов.
+chmod 755 /opt/tmp/ustanovit-panel.sh /opt/tmp/obnovit-panel.sh
+
+# Запустить установку панели.
+sh /opt/tmp/ustanovit-panel.sh
+```
+
 ## Этап 6. Последний выпуск 3X-UI
 
 Скрипт спрашивает GitHub, какой выпуск сейчас последний, и печатает номер до скачивания. 29 ноября 2026 установщик поставил `v3.11.0`. 30 ноября 2026 `scripts/obnovit-panel.sh` обновил уже стоящую панель до `v3.12.0`. Номер в скрипты не зашивают: при следующем выпуске на экран попадёт уже он.
 
-Проверка с компьютера, без роутера:
+Проверка с компьютера, без роутера. Скрипт скачивают с GitHub:
 
 ```bash
-scripts/pokazat-vypusk.sh
-scripts/pokazat-vypusk.sh aarch64
+# Скачать с GitHub скрипт показа последнего выпуска 3X-UI.
+curl -fsSL -o /tmp/pokazat-vypusk.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/pokazat-vypusk.sh
+
+# Разрешить запуск скачанного файла.
+chmod 755 /tmp/pokazat-vypusk.sh
+
+# Показать последний выпуск. Вторая команда оставляет только роутер ARM.
+sh /tmp/pokazat-vypusk.sh
+sh /tmp/pokazat-vypusk.sh aarch64
 ```
 
 Дальше скрипт внутри Entware скачивает архив этой архитектуры из `https://github.com/MHSanaei/3x-ui/releases/latest`. Для `aarch64` это `x-ui-linux-arm64.tar.gz`. Имя файла для остальных архитектур — в [arhitektury.md](arhitektury.md).

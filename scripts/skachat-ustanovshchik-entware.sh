@@ -3,10 +3,14 @@
 # Сам Entware этот скрипт не ставит: файл на флешку оператор кладёт
 # через веб-интерфейс роутера, в папку install.
 #
-# По умолчанию файл попадает в «Загрузки».
-#   scripts/skachat-ustanovshchik-entware.sh aarch64
-#   scripts/skachat-ustanovshchik-entware.sh mipsel
-#   scripts/skachat-ustanovshchik-entware.sh mips ~/Desktop
+# Файл на GitHub:
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh
+# По умолчанию архив попадает в «Загрузки».
+#   curl -fsSL -o /tmp/skachat-ustanovshchik-entware.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh
+#   chmod 755 /tmp/skachat-ustanovshchik-entware.sh
+#   sh /tmp/skachat-ustanovshchik-entware.sh aarch64
+#   sh /tmp/skachat-ustanovshchik-entware.sh mipsel
+#   sh /tmp/skachat-ustanovshchik-entware.sh mips
 
 set -eu
 

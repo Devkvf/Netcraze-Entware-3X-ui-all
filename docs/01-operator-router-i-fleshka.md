@@ -193,12 +193,25 @@ Entware ставят под архитектуру роутера. Netcraze и K
 | MIPS, little-endian | старшие модели с `mipsel` | `mipsel-installer.tar.gz` | https://bin.entware.net/mipselsf-k3.4/installer/mipsel-installer.tar.gz |
 | MIPS | старшие модели с `mips` | `mips-installer.tar.gz` | https://bin.entware.net/mipssf-k3.4/installer/mips-installer.tar.gz |
 
-Файл можно скачать по ссылке из таблицы или скриптом на компьютере. Скрипт только сохраняет архив в «Загрузки» или в папку, которую укажет оператор. Entware он не устанавливает.
+Файл скачивают по ссылке из таблицы: её открывают в браузере и сохраняют архив без распаковки. Тот же архив можно скачать скриптом с GitHub. Скрипт только сохраняет архив в «Загрузки» или в папку, которую укажет оператор. Entware он не устанавливает.
+
+Для роутера ARM ссылка такая:
+
+[https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz](https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz)
+
+Если архив скачивают командой, на компьютере набирают:
 
 ```bash
-scripts/skachat-ustanovshchik-entware.sh aarch64
-scripts/skachat-ustanovshchik-entware.sh mipsel
-scripts/skachat-ustanovshchik-entware.sh mips
+# Скачать с GitHub скрипт, который сохраняет архив Entware на компьютер.
+curl -fsSL -o /tmp/skachat-ustanovshchik-entware.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh
+
+# Разрешить запуск скачанного файла.
+chmod 755 /tmp/skachat-ustanovshchik-entware.sh
+
+# Скачать архив для нужного процессора. Берут одну из трёх строк.
+sh /tmp/skachat-ustanovshchik-entware.sh aarch64
+sh /tmp/skachat-ustanovshchik-entware.sh mipsel
+sh /tmp/skachat-ustanovshchik-entware.sh mips
 ```
 
 Дальше оператор сам открывает проводник тома EXT4 в веб-конфигураторе роутера и кладёт этот файл в папку `install`. Архив не распаковывают. В папке после копирования лежит один файл `.tar.gz`.
@@ -209,13 +222,23 @@ scripts/skachat-ustanovshchik-entware.sh mips
 
 Когда журнал дошёл до шага 5/5, оболочка Entware слушает порт **222**. Порт нестандартный: порт 22 занят SSH самой прошивки роутера, поэтому оболочку на флешке открывают отдельно.
 
+Данные входа по умолчанию:
+
+| Что | Значение |
+| --- | --- |
+| Порт | `222` |
+| Логин | `root` |
+| Пароль | `keenetic` |
+
 Подключение с компьютера оператора:
 
 ```bash
+# Открыть текстовый вход в оболочку Entware.
+# Порт 222, логин root, адрес роутера 192.168.2.1.
 ssh -p 222 root@192.168.2.1
 ```
 
-Логин — `root`. Пароль по умолчанию — `keenetic`. Оболочка доступна из сети роутера. Если роутер открывается по `192.168.1.1`, в команде ставят этот адрес, порт остаётся 222.
+После команды вводят пароль `keenetic`. Оболочка доступна из сети роутера. Если роутер открывается по `192.168.1.1`, в команде ставят этот адрес, порт остаётся 222.
 
 На вопрос SSH о доверии новому отпечатку ключа отвечают `yes`. Ответ `no` сессию не открывает.
 
@@ -226,6 +249,7 @@ ssh -p 222 root@192.168.2.1
 На компьютере оператора выполняют:
 
 ```bash
+# Удалить на компьютере старый ключ порта 222 этого роутера.
 ssh-keygen -R '[192.168.2.1]:222'
 ```
 
@@ -236,6 +260,7 @@ ssh-keygen -R '[192.168.2.1]:222'
 После команды в терминале видны строки, что хост найден и `known_hosts` обновлён. Затем подключаются снова:
 
 ```bash
+# Снова войти в оболочку Entware. Порт 222, логин root.
 ssh -p 222 root@192.168.2.1
 ```
 
@@ -243,4 +268,4 @@ SSH снова спрашивает, доверять ли новому отпе
 
 При первом подключении к этому порту, когда в `known_hosts` ещё нет строки про `[192.168.2.1]:222`, команду `ssh-keygen -R` не выполняют: предупреждения о смене ключа не будет. Её выполняют при повторной установке, когда такое предупреждение уже появилось.
 
-На этом шаге оператор входит в Entware. Панель 3X-UI ставят следующей частью.
+На этом шаге оператор входит в Entware. Панель 3X-UI ставят следующей частью: скрипты скачивают с GitHub уже внутри оболочки. Команды этой установки — в [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).

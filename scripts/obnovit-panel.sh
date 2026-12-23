@@ -3,9 +3,14 @@
 # Меняет только программы панели и Xray. База, сертификат, правила,
 # аппаратный идентификатор, обёртка флешки и автозапуск остаются.
 # В терминале печатает каждый шаг. Ошибка шага тоже печатается сюда.
-# Запуск уже внутри Entware:
+# Файл на GitHub:
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+# Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
+# Логин root, пароль keenetic.
+#   curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+#   chmod 755 /opt/etc/x-ui/obnovit.sh
 #   sh /opt/etc/x-ui/obnovit.sh
-#   sh /opt/etc/x-ui/obnovit.sh v3.12.0
+#   sh /opt/etc/x-ui/obnovit.sh v3.13.0
 # Без аргумента берётся последний стабильный выпуск.
 
 export PATH="/opt/sbin:/opt/bin:/usr/sbin:/usr/bin:/sbin:/bin"
