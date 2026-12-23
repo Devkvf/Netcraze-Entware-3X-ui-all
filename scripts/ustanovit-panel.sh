@@ -470,6 +470,19 @@ EOF
     ln -sfn "${INIT}" "${LINK}"
 }
 
+place_updater() {
+    local src
+    for src in "$(dirname "$0")/obnovit-panel.sh" /opt/tmp/obnovit-panel.sh; do
+        if [ -f "${src}" ]; then
+            cp -a "${src}" "${PANEL_DIR}/obnovit.sh"
+            chmod 755 "${PANEL_DIR}/obnovit.sh"
+            say "Скрипт обновления: ${PANEL_DIR}/obnovit.sh"
+            return 0
+        fi
+    done
+    say "Рядом нет obnovit-panel.sh. Обновление панели этим запуском не кладётся."
+}
+
 start_panel() {
     say "Запускаю панель через флешку"
     "${INIT}" start
@@ -532,6 +545,7 @@ main() {
     write_cert_checked "${ip}"
     write_wrapper
     write_init
+    place_updater
     start_panel
     url="https://${ip}:${PORT}${WEB_PATH}"
     code=$(wait_http "${url}" || true)
