@@ -6,10 +6,10 @@
 # Кнопку «Обновить» на странице панели не нажимают.
 # В терминале печатает каждый шаг. Ошибка шага тоже печатается сюда.
 # Файл на GitHub:
-#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
 # Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
 # Логин root, пароль keenetic.
-#   curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+#   curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
 #   chmod 755 /opt/etc/x-ui/obnovit.sh
 #   sh /opt/etc/x-ui/obnovit.sh
 #   sh /opt/etc/x-ui/obnovit.sh v3.13.0
@@ -20,6 +20,13 @@ if [ ! -x /opt/bin/opkg ]; then
     printf '%s\n' "Ошибка. Скрипт запускают в SSH Entware: ssh -p 222 root@192.168.2.1" >&2
     exit 1
 fi
+case "$(uname -m)" in
+    mips | mipsel)
+        printf '%s\n' "Панель 3X-UI для архитектуры $(uname -m) не собиралась." >&2
+        printf '%s\n' "В выпусках 3X-UI нет файла панели для MIPS. Обновлять на этом роутере нечего." >&2
+        exit 1
+        ;;
+esac
 if [ ! -x /opt/bin/bash ]; then
     printf '%s\n' "Ставлю bash" >&2
     if ! opkg update; then
@@ -110,8 +117,9 @@ arch_asset() {
         armv7l | armv7) printf '%s\n' "x-ui-linux-armv7.tar.gz" ;;
         armv6l | armv6) printf '%s\n' "x-ui-linux-armv6.tar.gz" ;;
         armv5tel | armv5) printf '%s\n' "x-ui-linux-armv5.tar.gz" ;;
-        mipsel) printf '%s\n' "x-ui-linux-mipsle.tar.gz" ;;
-        mips) printf '%s\n' "x-ui-linux-mips.tar.gz" ;;
+        mips | mipsel)
+            return 1
+            ;;
         *)
             return 1
             ;;
@@ -286,7 +294,7 @@ main() {
     note "База: ${DB}"
 
     step "Читаю текущую версию и архитектуру"
-    ASSET=$(arch_asset) || fail "Архитектура $(uname -m) для панели 3X-UI не подготовлена."
+    ASSET=$(arch_asset) || fail "Панель 3X-UI для архитектуры $(uname -m) не собиралась."
     current=$(panel_version "${BIN}")
     note "Сейчас установлена панель: ${current:-не прочитана}"
     if [ -z "${current}" ] && [ -s "${ERR_LOG}" ]; then

@@ -1,10 +1,10 @@
 #!/bin/sh
 # Ставит последний выпуск 3X-UI в Entware на флешке.
 # Файл на GitHub:
-#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
 # Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
 # Логин root, пароль keenetic.
-#   curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+#   curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
 #   chmod 755 /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh v3.13.0
@@ -19,6 +19,13 @@ if [ ! -x /opt/bin/opkg ]; then
     printf '%s\n' "Скрипт запускают в SSH Entware: ssh -p 222 root@192.168.2.1" >&2
     exit 1
 fi
+case "$(uname -m)" in
+    mips | mipsel)
+        printf '%s\n' "Панель 3X-UI для архитектуры $(uname -m) не собиралась." >&2
+        printf '%s\n' "В выпусках 3X-UI нет файла панели для MIPS. Entware на этом роутере поставить можно, панель этим проектом не ставится." >&2
+        exit 1
+        ;;
+esac
 if [ ! -x /opt/bin/bash ]; then
     printf '%s\n' "Ставлю bash" >&2
     opkg update || exit 1
@@ -90,8 +97,9 @@ arch_asset() {
         armv7l | armv7) printf '%s\n' "x-ui-linux-armv7.tar.gz" ;;
         armv6l | armv6) printf '%s\n' "x-ui-linux-armv6.tar.gz" ;;
         armv5tel | armv5) printf '%s\n' "x-ui-linux-armv5.tar.gz" ;;
-        mipsel) printf '%s\n' "x-ui-linux-mipsle.tar.gz" ;;
-        mips) printf '%s\n' "x-ui-linux-mips.tar.gz" ;;
+        mips | mipsel)
+            die "Панель 3X-UI для архитектуры $(uname -m) не собиралась."
+            ;;
         *)
             die "Архитектура $(uname -m) для панели 3X-UI не подготовлена."
             ;;

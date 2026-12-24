@@ -270,7 +270,7 @@ SSH снова спрашивает, доверять ли новому отпе
 
 ```bash
 # Скачать с GitHub скрипт подготовки Entware.
-curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
 ```
 
 ```bash
@@ -278,7 +278,7 @@ curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/N
 scp -P 222 ~/Downloads/podgotovka.sh root@192.168.2.1:/opt/podgotovka.sh
 ```
 
-Либо файл кладут в корень тома EXT4 через «Управление» → «Накопители и устройства». Прямая ссылка: [https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh).
+Либо файл кладут в корень тома EXT4 через «Управление» → «Накопители и устройства». Прямая ссылка: [https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh).
 
 Затем в оболочке Entware:
 
@@ -296,7 +296,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт установки панели.
-curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
 ```
 
 ```bash
@@ -309,4 +309,4 @@ chmod 755 /opt/tmp/ustanovit-panel.sh
 sh /opt/tmp/ustanovit-panel.sh
 ```
 
-Какой архив Entware и какой файл панели брать для процессора роутера — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). Полные команды и открытие страницы панели — в разделе «Первичная установка» файла [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Обновление уже стоящей панели — в разделе «Обновление панели» того же файла: там запускают `scripts/obnovit-panel.sh`.
+Какой архив Entware и какой файл панели брать для процессора роутера — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). На `mips` и `mipsel` установщик панели сразу останавливается: файла панели для MIPS нет. Полные команды и открытие страницы панели — в разделе «Первичная установка» файла [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Обновление уже стоящей панели — в разделе «Обновление панели» того же файла: там запускают `scripts/obnovit-panel.sh`.

@@ -54,7 +54,7 @@
 
 Нумерация в этом файле и в операторской инструкции разная. Здесь подготовка роутера — пункты 1–8, первичная установка панели — шаги 1 и 2. В [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md) те же действия у роутера расписаны пунктами 1–19.
 
-Все ссылки на скрипты в этой инструкции — полные адреса GitHub вида `https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/...`. Их копируют вместе с командой.
+Все ссылки на скачивание скриптов — полные адреса GitHub, закреплённые на коммит `f705243`: `https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/...`. Их копируют вместе с командой. Так скачивается именно этот выпуск файлов, без устаревшей копии из кэша. Страницы документов на GitHub открывают по ветке `cursor/entware-3xui-installer`.
 
 ## Подготовка роутера и Entware
 
@@ -133,7 +133,7 @@
 curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz
 ```
 
-Другие архитектуры и прямые ссылки — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). Панель этим проектом ставится на `aarch64`. Для `mips` и `mipsel` в выпуске 3.13.0 файла панели нет.
+Другие архитектуры и прямые ссылки — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). Панель этим проектом ставится на `aarch64`. Для `mips` и `mipsel` в выпуске 3.13.0 файла панели нет. На таком роутере `ustanovit-panel.sh` и `obnovit-panel.sh` сразу останавливаются и пишут, что панель для MIPS не собиралась.
 
 ### 6. Положить архив на флешку
 
@@ -194,12 +194,12 @@ ssh-keygen -R '[192.168.2.1]:222'
 
 ```bash
 # Скачать с GitHub скрипт подготовки Entware.
-curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
 ```
 
 На Windows ту же ссылку можно открыть в браузере и сохранить файл как `podgotovka.sh`:
 
-[https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh)
+[https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh)
 
 Затем положите файл на флешку. На компьютере:
 
@@ -240,7 +240,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт подготовки.
-curl -fsSL -o /opt/tmp/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+curl -fsSL -o /opt/tmp/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
 ```
 
 ```bash
@@ -259,7 +259,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт установки панели.
-curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
 ```
 
 ```bash
@@ -330,7 +330,7 @@ ssh -p 222 root@192.168.2.1
 
 ```bash
 # Скачать с GitHub свежий скрипт обновления панели.
-curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
 ```
 
 ```bash
@@ -356,7 +356,7 @@ sh /opt/etc/x-ui/obnovit.sh v3.13.0
 
 Пример обновления 23 декабря 2026: панель переведена с **3.12.0** на **3.13.0**.
 
-![Пример обновления панели с 3.12.0 до 3.13.0](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/docs/obnovlenie-3.12.0-3.13.0.jpg)
+![Пример обновления панели с 3.12.0 до 3.13.0](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/docs/obnovlenie-3.12.0-3.13.0.jpg)
 
 Полный вывод этого обновления лежит в [description.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/description.md).
 
@@ -367,6 +367,7 @@ sh /opt/etc/x-ui/obnovit.sh v3.13.0
 | Страница роутера не открывается | Проверьте, что компьютер в сети этого роутера. Попробуйте `http://192.168.1.1`, `http://my.netcraze.net` или `http://my.keenetic.net`. |
 | Нет пункта EXT4 | Вернитесь к пункту 3 подготовки роутера и доставьте компоненты. |
 | В журнале OPKG архитектура не `aarch64` | На флешке чужой архив. Разметьте флешку заново и положите `aarch64-installer.tar.gz`. |
+| Скрипт пишет, что панель для MIPS не собиралась | Это ожидаемо для `mips` и `mipsel`. Entware на таком роутере поставить можно, файла панели в выпуске 3.13.0 нет. |
 | `ssh` пишет, что ключ изменился | Выполните `ssh-keygen -R '[192.168.2.1]:222'` и войдите снова. |
 | Пароль `keenetic` не подходит | Вы входите в оболочку Entware, не на страницу панели. Пароль панели сюда не подходит. |
 | `curl: not found` | Сначала выполните шаг 1 первичной установки: скачайте `podgotovka.sh` на компьютер и запустите `sh /opt/podgotovka.sh`. |
@@ -383,8 +384,8 @@ sh /opt/etc/x-ui/obnovit.sh v3.13.0
 | [description.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/description.md) | Подробный разбор файлов и команд. |
 | [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md) | Подробные нажатия в меню роутера до входа в Entware и краткие команды двух шагов установки панели. |
 | [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md) | Какой архив Entware и какой файл панели брать для процессора роутера. |
-| [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh) | Шаг 1 первичной установки: обновляет список пакетов и ставит сертификаты и `curl`. |
-| [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh) | Шаг 2 первичной установки: ставит панель внутри Entware. |
-| [scripts/obnovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh) | Обновляет уже стоящую панель до следующего выпуска с GitHub. |
-| [scripts/pokazat-vypusk.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/pokazat-vypusk.sh) | Показывает последний выпуск 3X-UI. Для обычной установки не обязателен. |
-| [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh) | Скачивает архив Entware командой. Для обычной установки достаточно ссылки в браузере. |
+| [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh) | Шаг 1 первичной установки: обновляет список пакетов и ставит сертификаты и `curl`. |
+| [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh) | Шаг 2 первичной установки: ставит панель внутри Entware. |
+| [scripts/obnovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh) | Обновляет уже стоящую панель до следующего выпуска с GitHub. |
+| [scripts/pokazat-vypusk.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/pokazat-vypusk.sh) | Показывает последний выпуск 3X-UI. Для обычной установки не обязателен. |
+| [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/skachat-ustanovshchik-entware.sh) | Скачивает архив Entware командой. Для обычной установки достаточно ссылки в браузере. |

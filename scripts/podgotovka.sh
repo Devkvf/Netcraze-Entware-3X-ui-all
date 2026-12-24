@@ -2,7 +2,7 @@
 # Готовит чистую оболочку Entware к скачиванию скрипта установки панели.
 # Ставит только сертификаты и curl. Панель этот скрипт не ставит.
 # Файл на GitHub:
-#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
 # Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
 #   sh /opt/podgotovka.sh
 #   sh /opt/tmp/podgotovka.sh

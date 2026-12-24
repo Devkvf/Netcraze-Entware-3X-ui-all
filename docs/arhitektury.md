@@ -26,7 +26,7 @@ curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64
 
 Выпуск `v3.13.0` публикует ещё `x-ui-linux-386.tar.gz`, `x-ui-linux-amd64.tar.gz` и `x-ui-linux-s390x.tar.gz`. Для Netcraze и Keenetic с флешкой Entware из этой таблицы их не берут. На проверенной установке ARM 23 декабря 2026 панель обновлена с `v3.12.0` до `v3.13.0`, файл `x-ui-linux-arm64.tar.gz`.
 
-Скрипт `scripts/ustanovit-panel.sh` сам читает `uname -m` и выбирает файл панели из этой таблицы. Для `aarch64` он берёт `x-ui-linux-arm64.tar.gz`. Для `mips` и `mipsel` в выпуске 3.13.0 нет файлов `x-ui-linux-mipsle.tar.gz` и `x-ui-linux-mips.tar.gz`: оболочку Entware поставить можно, установщик панели на этих роутерах архив не найдёт.
+Скрипт `scripts/ustanovit-panel.sh` сам читает `uname -m` и выбирает файл панели из этой таблицы. Для `aarch64` он берёт `x-ui-linux-arm64.tar.gz`. Для `mips` и `mipsel` файла панели нет: скрипты `ustanovit-panel.sh` и `obnovit-panel.sh` сразу останавливаются и пишут, что панель 3X-UI для этой архитектуры не собиралась. Оболочку Entware на таком роутере поставить можно.
 
 Когда в выпуске 3X-UI появится архив для MIPS, панель для этих роутеров можно будет ставить тем же проектом.
 
@@ -40,7 +40,7 @@ curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64
 
 ```bash
 # Скачать с GitHub скрипт подготовки Entware.
-curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
 ```
 
 ```bash
@@ -64,7 +64,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт установки панели.
-curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
 ```
 
 ```bash
@@ -81,7 +81,7 @@ sh /opt/tmp/ustanovit-panel.sh
 
 ```bash
 # Скачать с GitHub свежий скрипт обновления панели.
-curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh
+curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
 ```
 
 ```bash
