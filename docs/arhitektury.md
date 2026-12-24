@@ -4,7 +4,11 @@
 
 `uname -m` смотрят уже внутри Entware. До установки архитектуру берут из описания модели: Netcraze и Keenetic от Giga 1012 — `aarch64`. Старые модели бывают `mipsel` или `mips`.
 
-Обычная установка этого проекта рассчитана на `aarch64`. Для такого роутера архив Entware скачивают в браузере:
+## Поддерживаемые платформы
+
+Панель этим проектом ставится на ARM: в системе это `aarch64` и `arm64`, файл панели `x-ui-linux-arm64.tar.gz`. Платформа MIPS/MIPSel в поддерживаемые не входит. Панель 3X-UI для `mips` и `mipsel` upstream не выпускается, установка панели на такие роутеры не поддерживается. Скрипты `ustanovit-panel.sh` и `obnovit-panel.sh` сразу останавливаются с ошибкой «Панель 3X-UI для архитектуры … не собиралась.» Оболочку Entware на MIPS поставить можно.
+
+Обычная установка этого проекта рассчитана на ARM (`aarch64`). Для такого роутера архив Entware скачивают в браузере:
 
 [https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz](https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz)
 
@@ -26,7 +30,7 @@ curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64
 
 Выпуск `v3.13.0` публикует ещё `x-ui-linux-386.tar.gz`, `x-ui-linux-amd64.tar.gz` и `x-ui-linux-s390x.tar.gz`. Для Netcraze и Keenetic с флешкой Entware из этой таблицы их не берут. На проверенной установке ARM 23 декабря 2026 панель обновлена с `v3.12.0` до `v3.13.0`, файл `x-ui-linux-arm64.tar.gz`.
 
-Скрипт `scripts/ustanovit-panel.sh` сам читает `uname -m` и выбирает файл панели из этой таблицы. Для `aarch64` он берёт `x-ui-linux-arm64.tar.gz`. Для `mips` и `mipsel` файла панели нет: скрипты `ustanovit-panel.sh` и `obnovit-panel.sh` сразу останавливаются и пишут, что панель 3X-UI для этой архитектуры не собиралась. Оболочку Entware на таком роутере поставить можно.
+Скрипт `scripts/ustanovit-panel.sh` сам читает `uname -m` и выбирает файл панели из этой таблицы. Для ARM (`aarch64`) он берёт `x-ui-linux-arm64.tar.gz`. Для `mips` и `mipsel` файла панели нет: скрипты `ustanovit-panel.sh` и `obnovit-panel.sh` сразу останавливаются и пишут «Панель 3X-UI для архитектуры … не собиралась.» Платформа MIPS/MIPSel не поддерживается. Оболочку Entware на таком роутере поставить можно.
 
 Когда в выпуске 3X-UI появится архив для MIPS, панель для этих роутеров можно будет ставить тем же проектом.
 

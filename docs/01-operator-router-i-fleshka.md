@@ -2,7 +2,11 @@
 
 Инструкция обновлена 24 декабря 2026 года.
 
-На этот день операционная система роутера — **5.1.10**. Шаги рассчитаны на роутеры Netcraze и Keenetic, желательно с процессором ARM и не слабее Giga 1012. Подписи кнопок обновления могут называться NDMS или KeeneticOS.
+На этот день операционная система роутера — **5.1.10**. Шаги рассчитаны на роутеры Netcraze и Keenetic с процессором ARM, в системе это `aarch64`, не слабее Giga 1012. Подписи кнопок обновления могут называться NDMS или KeeneticOS.
+
+## Платформа MIPS не поддерживается
+
+Панель этим проектом ставится на ARM. Платформа MIPS/MIPSel в поддерживаемые не входит. Панель 3X-UI для `mips` и `mipsel` upstream не выпускается, установка панели на такие роутеры не поддерживается. Скрипты `scripts/ustanovit-panel.sh` и `scripts/obnovit-panel.sh` сразу останавливаются с ошибкой «Панель 3X-UI для архитектуры … не собиралась.» Оболочку Entware на MIPS поставить можно, панель этим проектом не ставится.
 
 Адрес роутера в этой сети — `192.168.2.1`. Если веб-конфигуратор открывается по `192.168.1.1`, дальше везде используют его.
 
@@ -185,13 +189,13 @@
 
 В папку `install` оператор вручную кладёт один файл установщика Entware. Архив не распаковывают. Имя файла сохраняют. Если браузер сам раскрыл `.gz`, файл скачивают ещё раз. Рядом на сервере лежит англоязычный архив с приставкой `EN_`. В `install` кладут файл без этой приставки.
 
-Entware ставят под архитектуру роутера. Netcraze и Keenetic на ARM, от Giga 1012 и сильнее, берут файл `aarch64-installer.tar.gz`. Старые модели бывают платформы MIPS: для них берут `mipsel-installer.tar.gz` или `mips-installer.tar.gz`. В папку кладут один архив, под ту платформу, которая стоит в роутере. Чужой архив на этой модели не встаёт.
+Entware ставят под архитектуру роутера. Панель этим проектом ставится на ARM: Netcraze и Keenetic от Giga 1012 и сильнее берут файл `aarch64-installer.tar.gz`. Старые модели бывают платформы MIPS/MIPSel: для оболочки Entware берут `mipsel-installer.tar.gz` или `mips-installer.tar.gz`. Платформа MIPS/MIPSel для панели не поддерживается: файла панели в выпусках 3X-UI нет, установщик и обновление сразу останавливаются с ошибкой. В папку кладут один архив, под ту платформу, которая стоит в роутере. Чужой архив на этой модели не встаёт.
 
-| Платформа | Каким роутерам подходит | Файл | Откуда скачать |
-| --- | --- | --- | --- |
-| ARM | Netcraze и Keenetic от Giga 1012, `aarch64` | `aarch64-installer.tar.gz` | https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz |
-| MIPS, little-endian | старшие модели с `mipsel` | `mipsel-installer.tar.gz` | https://bin.entware.net/mipselsf-k3.4/installer/mipsel-installer.tar.gz |
-| MIPS | старшие модели с `mips` | `mips-installer.tar.gz` | https://bin.entware.net/mipssf-k3.4/installer/mips-installer.tar.gz |
+| Платформа | Каким роутерам подходит | Файл | Откуда скачать | Панель этим проектом |
+| --- | --- | --- | --- | --- |
+| ARM | Netcraze и Keenetic от Giga 1012, `aarch64` | `aarch64-installer.tar.gz` | https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz | ставится |
+| MIPS, little-endian | старшие модели с `mipsel` | `mipsel-installer.tar.gz` | https://bin.entware.net/mipselsf-k3.4/installer/mipsel-installer.tar.gz | не поддерживается |
+| MIPS | старшие модели с `mips` | `mips-installer.tar.gz` | https://bin.entware.net/mipssf-k3.4/installer/mips-installer.tar.gz | не поддерживается |
 
 Файл скачивают по ссылке из таблицы: её открывают в браузере и сохраняют архив без распаковки. На Windows это основной способ. Entware эта ссылка не устанавливает: установку запускает сам роутер на следующем шаге.
 
@@ -309,4 +313,4 @@ chmod 755 /opt/tmp/ustanovit-panel.sh
 sh /opt/tmp/ustanovit-panel.sh
 ```
 
-Какой архив Entware и какой файл панели брать для процессора роутера — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). На `mips` и `mipsel` установщик панели сразу останавливается: файла панели для MIPS нет. Полные команды и открытие страницы панели — в разделе «Первичная установка» файла [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Обновление уже стоящей панели — в разделе «Обновление панели» того же файла: там запускают `scripts/obnovit-panel.sh`.
+Какой архив Entware и какой файл панели брать для процессора роутера — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). Панель ставится на ARM. На `mips` и `mipsel` установщик панели сразу останавливается с ошибкой «Панель 3X-UI для архитектуры … не собиралась.»: платформа MIPS/MIPSel не поддерживается, файла панели нет. Полные команды и открытие страницы панели — в разделе «Первичная установка» файла [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Обновление уже стоящей панели — в разделе «Обновление панели» того же файла: там запускают `scripts/obnovit-panel.sh`.
