@@ -20,4 +20,4 @@
 
 Когда в выпуске 3X-UI появится архив для MIPS, панель для этих роутеров можно будет ставить тем же проектом. Сейчас на MIPS можно поставить оболочку Entware, а файла панели в выпуске нет.
 
-Пошаговая установка — в [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).
+Пошаговая первичная установка — в разделе «Первичная установка» файла [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Обновление уже стоящей панели — в разделе «Обновление панели» того же файла.
