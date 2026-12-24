@@ -8,7 +8,7 @@
 #   chmod 755 /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh v3.13.0
-# Для первой установки нужен только этот скрипт.
+# Для первой установки сначала запускают scripts/podgotovka.sh, затем этот скрипт.
 # Скрипт обновления скачивают позже, когда панель уже стоит.
 # Если последний выпуск не встаёт, скрипт печатает список выпусков
 # и спрашивает, какой поставить.
@@ -539,6 +539,7 @@ wait_xray() {
 main() {
     local ip url code
     require_entware
+    mkdir -p /opt/tmp || die "Не удалось создать /opt/tmp."
     ip=$(lan_ip)
     say "Адрес роутера: ${ip}"
     if [ -f "${INIT}" ]; then

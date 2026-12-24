@@ -69,7 +69,7 @@ printf '%s\n' "Страница: https://github.com/${REPO}/releases/tag/${tag}"
 
 if [ "$#" -eq 0 ]; then
     printf '\n'
-    for arch in aarch64 armv7 armv5 mipsel mips; do
+    for arch in aarch64 armv7 armv6 armv5 mipsel mips; do
         print_one "$arch"
         printf '\n'
     done

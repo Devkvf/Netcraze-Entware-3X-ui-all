@@ -7,6 +7,9 @@
 #   sh /opt/podgotovka.sh
 #   sh /opt/tmp/podgotovka.sh
 
+# Entware кладёт свои программы в /opt/bin. Без этого пути opkg может не найтись.
+export PATH="/opt/sbin:/opt/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
 # Остановиться при первой ошибке.
 set -e
 
@@ -25,6 +28,12 @@ opkg install ca-certificates curl
 # Без curl следующий шаг инструкции не скачает установщик панели.
 if [ ! -x /opt/bin/curl ]; then
     printf '%s\n' "После установки нет /opt/bin/curl." >&2
+    exit 1
+fi
+
+# Без сертификатов curl не откроет GitHub по HTTPS.
+if [ ! -s /opt/etc/ssl/certs/ca-certificates.crt ]; then
+    printf '%s\n' "После установки нет файла сертификатов /opt/etc/ssl/certs/ca-certificates.crt." >&2
     exit 1
 fi
 

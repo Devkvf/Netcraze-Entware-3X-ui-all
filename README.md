@@ -8,7 +8,7 @@
 
 [https://github.com/Devkvf/Netcraze-Entware-3X-ui-all](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all)
 
-Клонировать проект на компьютер не нужно. Скрипты скачивают по прямым ссылкам GitHub и запускают уже внутри оболочки Entware.
+Клонировать проект на компьютер не нужно. Скрипт подготовки сначала скачивают на компьютер, затем внутри Entware скачивают скрипт установки панели с GitHub.
 
 Порядок такой:
 
@@ -50,7 +50,9 @@
 
 На компьютере приглашение обычно заканчивается знаком `%` или `$`. После входа на роутер приглашение выглядит как `~ #`.
 
-Команды подготовки роутера и Entware набирают на компьютере. Команды первичной установки и обновления панели набирают уже на роутере, после `~ #`. Исключение шага 1 первичной установки: файл `podgotovka.sh` сначала скачивают на компьютер, потому что на чистой Entware программы `curl` ещё нет.
+Подготовку роутера и Entware делают в браузере и в терминале компьютера. Команды первичной установки и обновления панели набирают уже на роутере, после `~ #`. Исключение шага 1 первичной установки: файл `podgotovka.sh` сначала скачивают на компьютер, потому что на чистой Entware программы `curl` ещё нет.
+
+Нумерация в этом файле и в операторской инструкции разная. Здесь подготовка роутера — пункты 1–8, первичная установка панели — шаги 1 и 2. В [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md) те же действия у роутера расписаны пунктами 1–19.
 
 Все ссылки на скрипты в этой инструкции — полные адреса GitHub вида `https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/...`. Их копируют вместе с командой.
 
@@ -379,7 +381,7 @@ sh /opt/etc/x-ui/obnovit.sh v3.13.0
 | --- | --- |
 | [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md) | Эта инструкция. Подготовка Entware, затем первичная установка в два шага, затем отдельное обновление уже стоящей панели. |
 | [description.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/description.md) | Подробный разбор файлов и команд. |
-| [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md) | Подробные нажатия в меню роутера до входа в Entware. |
+| [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md) | Подробные нажатия в меню роутера до входа в Entware и краткие команды двух шагов установки панели. |
 | [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md) | Какой архив Entware и какой файл панели брать для процессора роутера. |
 | [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh) | Шаг 1 первичной установки: обновляет список пакетов и ставит сертификаты и `curl`. |
 | [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh) | Шаг 2 первичной установки: ставит панель внутри Entware. |

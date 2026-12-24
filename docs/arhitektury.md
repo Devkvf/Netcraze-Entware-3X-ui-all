@@ -26,7 +26,7 @@ curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64
 
 Выпуск `v3.13.0` публикует ещё `x-ui-linux-386.tar.gz`, `x-ui-linux-amd64.tar.gz` и `x-ui-linux-s390x.tar.gz`. Для Netcraze и Keenetic с флешкой Entware из этой таблицы их не берут. На проверенной установке ARM 23 декабря 2026 панель обновлена с `v3.12.0` до `v3.13.0`, файл `x-ui-linux-arm64.tar.gz`.
 
-Скрипт `scripts/ustanovit-panel.sh` сам читает `uname -m` и выбирает файл панели из этой таблицы. Для `aarch64` он берёт `x-ui-linux-arm64.tar.gz`. Для `mips` и `mipsel` файла панели в выпуске 3.13.0 нет: оболочку Entware поставить можно, панель этим проектом — нет.
+Скрипт `scripts/ustanovit-panel.sh` сам читает `uname -m` и выбирает файл панели из этой таблицы. Для `aarch64` он берёт `x-ui-linux-arm64.tar.gz`. Для `mips` и `mipsel` в выпуске 3.13.0 нет файлов `x-ui-linux-mipsle.tar.gz` и `x-ui-linux-mips.tar.gz`: оболочку Entware поставить можно, установщик панели на этих роутерах архив не найдёт.
 
 Когда в выпуске 3X-UI появится архив для MIPS, панель для этих роутеров можно будет ставить тем же проектом.
 
