@@ -6,7 +6,7 @@
 
 Адрес роутера в этой сети — `192.168.2.1`. Если веб-конфигуратор открывается по `192.168.1.1`, дальше везде используют его.
 
-Этот файл подробно показывает нажатия у роутера: прошивка 5.1.10, компоненты, флешка EXT4, папка `install`, архив Entware и вход в оболочку. Панель 3X-UI здесь ещё не ставят. Полный путь от начала до открытой панели — в [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).
+Этот файл подробно показывает нажатия у роутера: прошивка 5.1.10, компоненты, флешка EXT4, папка `install`, архив Entware и вход в оболочку. Панель 3X-UI здесь ещё не ставят. После входа в Entware первичная установка панели идёт двумя шагами: `scripts/podgotovka.sh`, затем `scripts/ustanovit-panel.sh`. Полный путь — в [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).
 
 Флешку вставляют только после компонентов. До этого шага USB-порт пустой.
 
@@ -260,4 +260,53 @@ SSH снова спрашивает, доверять ли новому отпе
 
 При первом подключении к этому порту, когда в `known_hosts` ещё нет строки про `[192.168.2.1]:222`, команду `ssh-keygen -R` не выполняют: предупреждения о смене ключа не будет. Её выполняют при повторной установке, когда такое предупреждение уже появилось.
 
-На этом шаге оператор входит в Entware. Дальше в разделе «Первичная установка» README сначала запускают `podgotovka.sh`, затем скачивают и запускают `ustanovit-panel.sh`. Скрипт обновления на этом пути не нужен. Команды этой установки — в [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).
+На этом шаге оператор входит в Entware. Дальше идёт первичная установка панели в два шага. Скрипт обновления на этом пути не нужен.
+
+## 19. Дальше: первичная установка панели в два шага
+
+Оболочка Entware уже открыта, приглашение — `~ #`. На чистой Entware программы `curl` ещё нет, поэтому скрипт подготовки сначала скачивают на компьютер.
+
+На компьютере, в другом окне терминала:
+
+```bash
+# Скачать с GitHub скрипт подготовки Entware.
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+```
+
+```bash
+# Скопировать скрипт подготовки на флешку роутера. Порт Entware — 222.
+scp -P 222 ~/Downloads/podgotovka.sh root@192.168.2.1:/opt/podgotovka.sh
+```
+
+Либо файл кладут в корень тома EXT4 через «Управление» → «Накопители и устройства». Прямая ссылка: [https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh).
+
+Затем в оболочке Entware:
+
+```bash
+# Шаг 1. Подготовить Entware: opkg update, сертификаты и curl.
+sh /opt/podgotovka.sh
+```
+
+Скрипт печатает каждый шаг. После строк «Подготовка завершена.» и «Теперь можно запускать scripts/ustanovit-panel.sh.» выполняют шаг 2:
+
+```bash
+# Создать временную папку на флешке, если её ещё нет.
+mkdir -p /opt/tmp
+```
+
+```bash
+# Скачать с GitHub скрипт установки панели.
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh
+```
+
+```bash
+# Разрешить запуск скачанного файла.
+chmod 755 /opt/tmp/ustanovit-panel.sh
+```
+
+```bash
+# Шаг 2. Поставить панель. Скрипт сам возьмёт последний выпуск 3X-UI.
+sh /opt/tmp/ustanovit-panel.sh
+```
+
+Какой архив Entware и какой файл панели брать для процессора роутера — в [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md). Полные команды и открытие страницы панели — в разделе «Первичная установка» файла [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Обновление уже стоящей панели — в разделе «Обновление панели» того же файла: там запускают `scripts/obnovit-panel.sh`.

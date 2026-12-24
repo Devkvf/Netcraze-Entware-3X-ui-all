@@ -6,13 +6,13 @@
 
 Репозиторий публичный: [https://github.com/Devkvf/Netcraze-Entware-3X-ui-all](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all).
 
-Обычная установка идёт по [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Сначала там раздел первичной установки, затем отдельный раздел обновления уже стоящей панели. Этот файл объясняет, какой файл за что отвечает и как читается каждая команда.
+Обычная установка идёт по [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md). Сначала готовят роутер и Entware. Затем первичная установка панели идёт в два шага: `scripts/podgotovka.sh`, затем `scripts/ustanovit-panel.sh`. Обновление уже стоящей панели вынесено в отдельный раздел: там запускают `scripts/obnovit-panel.sh`. Этот файл объясняет, какой файл за что отвечает и как читается каждая команда.
 
 ## Кто что делает
 
 На GitHub лежат тексты и скрипты. Человек руками обновляет прошивку, отмечает компоненты, размечает флешку, создаёт папку `install`, кладёт архив Entware и выбирает флешку в OPKG. Скрипты с компьютера для этого не обязательны: архив Entware можно скачать по прямой ссылке в браузере.
 
-После входа в оболочку Entware для первой установки сначала запускают `scripts/podgotovka.sh`. Он обновляет список пакетов и ставит сертификаты и `curl`. Затем скачивают и запускают `scripts/ustanovit-panel.sh`. Он ставит панель и сам берёт последний выпуск 3X-UI. Скрипт `scripts/obnovit-panel.sh` нужен позже, когда панель уже стоит и её программы нужно заменить. Для первой установки его не скачивают и не запускают.
+После входа в оболочку Entware первичная установка панели состоит из двух шагов. Сначала запускают `scripts/podgotovka.sh`. Он обновляет список пакетов и ставит сертификаты и `curl`, печатая каждый шаг. Затем скачивают и запускают `scripts/ustanovit-panel.sh`. Он ставит панель и сам берёт последний выпуск 3X-UI. Скрипт `scripts/obnovit-panel.sh` нужен позже, когда панель уже стоит и её программы нужно заменить на следующий выпуск с GitHub.
 
 | Где выполняется | Файл на GitHub | Что делает | Чего не делает |
 | --- | --- | --- | --- |
@@ -23,6 +23,8 @@
 | Компьютер, по желанию | [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh) | Скачивает архив Entware на компьютер | Не создаёт папку `install` и не запускает установку |
 
 ## Дерево
+
+Имена ниже совпадают с файлами в репозитории.
 
 ```text
 README.md
@@ -46,7 +48,7 @@ scripts/
 
 ### README.md
 
-Главная инструкция. Сначала по ней проходят первичную установку: от страницы роутера до открытой панели. Обновление уже стоящей панели вынесено в отдельный раздел внизу. Страница на GitHub: [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).
+Главная инструкция. Сначала по ней готовят роутер и Entware. Затем первичная установка панели: шаг 1 — `scripts/podgotovka.sh`, шаг 2 — `scripts/ustanovit-panel.sh`. Обновление уже стоящей панели вынесено в отдельный раздел внизу. Страница на GitHub: [README.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/README.md).
 
 ### description.md
 
@@ -58,7 +60,7 @@ scripts/
 
 ### docs/01-operator-router-i-fleshka.md
 
-Подробные нажатия у роутера: вход `admin`, версия 5.1.10, компоненты, флешка EXT4, папка `install`, OPKG, порт 222, логин `root`, пароль `keenetic`.
+Подробные нажатия у роутера: вход `admin`, версия 5.1.10, компоненты, флешка EXT4, папка `install`, OPKG, порт 222, логин `root`, пароль `keenetic`. После входа в Entware оператор переходит к двум шагам первичной установки в README.
 
 ### docs/arhitektury.md
 
@@ -70,15 +72,15 @@ scripts/
 
 ### scripts/podgotovka.sh
 
-Готовит чистую Entware перед установкой панели: `opkg update`, затем `ca-certificates` и `curl`. Панель не ставит.
+Шаг 1 первичной установки. Готовит чистую Entware: `opkg update`, затем `ca-certificates` и `curl`. По ходу печатает каждый шаг. Панель не ставит.
 
 ### scripts/ustanovit-panel.sh
 
-Ставит панель внутри Entware. Запускают после `podgotovka.sh`.
+Шаг 2 первичной установки. Ставит панель внутри Entware. Запускают после `podgotovka.sh`.
 
 ### scripts/obnovit-panel.sh
 
-Обновляет уже стоящую панель. Меняет программы панели и Xray, базу не заменяет.
+Обновляет уже стоящую панель до следующего выпуска с GitHub. Меняет программы панели и Xray, базу не заменяет.
 
 ### scripts/pokazat-vypusk.sh
 
@@ -115,9 +117,49 @@ ssh -p 222 root@192.168.2.1
 
 ## Команды первичной установки панели
 
-Их набирают уже внутри Entware, после входа и пароля `keenetic`. Приглашение к этому моменту выглядит как `~ #`. Каждую команду выполняют отдельно. Скрипт обновления на этом этапе не нужен.
+Их выполняют после того, как оболочка Entware уже работает. Сначала входят: `ssh -p 222 root@192.168.2.1`, пароль `keenetic`. Приглашение к этому моменту выглядит как `~ #`. Каждую команду выполняют отдельно. Скрипт обновления на этом этапе не нужен.
 
-На чистой Entware программы `curl` ещё нет. Поэтому `podgotovka.sh` сначала скачивают на компьютер в браузере по ссылке [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh) и кладут в корень флешки. В оболочке этот файл будет `/opt/podgotovka.sh`. Если `curl` уже стоит, файл можно скачать командой:
+Первичная установка — два шага.
+
+### Шаг 1. scripts/podgotovka.sh
+
+На чистой Entware программы `curl` ещё нет. Поэтому файл сначала скачивают на компьютер по полной ссылке GitHub.
+
+На компьютере:
+
+```bash
+# Скачать с GitHub скрипт подготовки Entware.
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+```
+
+```bash
+# Скопировать скрипт подготовки на флешку роутера. Порт Entware — 222.
+scp -P 222 ~/Downloads/podgotovka.sh root@192.168.2.1:/opt/podgotovka.sh
+```
+
+Либо файл кладут в корень флешки через «Управление» → «Накопители и устройства». В оболочке он будет `/opt/podgotovka.sh`. Прямая ссылка для браузера: [https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh).
+
+На роутере, после `~ #`:
+
+```bash
+# Запустить подготовку. Скрипт сам сделает opkg update и поставит сертификаты и curl.
+sh /opt/podgotovka.sh
+```
+
+| Часть строки | Что это |
+| --- | --- |
+| `sh` | Программа, которая читает текст скрипта и выполняет его. На свежей оболочке `bash` ещё может отсутствовать |
+| `/opt/podgotovka.sh` | Файл подготовки на флешке |
+
+Скрипт печатает ход работы:
+
+1. `Обновляю список пакетов Entware.` — выполняется `opkg update`.
+2. `Ставлю сертификаты и программу curl.` — выполняется `opkg install ca-certificates curl`.
+3. `Подготовка завершена.` и `Теперь можно запускать scripts/ustanovit-panel.sh.`
+
+`opkg` — установщик пакетов Entware. `ca-certificates` нужны, чтобы роутер доверял сайту GitHub. `curl` скачивает файл по ссылке.
+
+Если `curl` уже стоит, файл можно скачать сразу в оболочке:
 
 ```bash
 # Создать временную папку на флешке. /opt — это и есть флешка.
@@ -130,11 +172,13 @@ curl -fsSL -o /opt/tmp/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Ne
 ```
 
 ```bash
-# Запустить подготовку. Скрипт сам сделает opkg update и поставит сертификаты и curl.
-sh /opt/podgotovka.sh
+# Запустить подготовку из временной папки.
+sh /opt/tmp/podgotovka.sh
 ```
 
-Если файл скачан во временную папку, запускают `sh /opt/tmp/podgotovka.sh`. После строки «Подготовка завершена» можно скачивать установщик панели.
+### Шаг 2. scripts/ustanovit-panel.sh
+
+После строки «Подготовка завершена» скачивают установщик панели. Команды набирают на роутере, после `~ #`.
 
 ```bash
 # Создать временную папку на флешке, если её ещё нет.
@@ -167,7 +211,7 @@ sh /opt/tmp/ustanovit-panel.sh
 
 | Часть строки | Что это |
 | --- | --- |
-| `sh` | Программа, которая читает текст скрипта и выполняет его. На свежей оболочке `bash` ещё может отсутствовать, поэтому запуск начинают с `sh` |
+| `sh` | Программа, которая читает текст скрипта и выполняет его |
 | `/opt/tmp/ustanovit-panel.sh` | Файл, который скачали с GitHub |
 
 Можно указать выпуск явно: `sh /opt/tmp/ustanovit-panel.sh v3.13.0`. Буква `v` входит в номер так, как его публикует GitHub.
@@ -180,7 +224,7 @@ sh /opt/tmp/ustanovit-panel.sh
 
 ## Команды обновления панели
 
-Этот раздел выполняют только когда панель уже установлена. Сначала снова входят: `ssh -p 222 root@192.168.2.1`, пароль `keenetic`. Затем на роутере:
+Этот раздел выполняют только когда панель уже установлена. Обновление идёт напрямую с GitHub скриптом `scripts/obnovit-panel.sh`. Сначала снова входят: `ssh -p 222 root@192.168.2.1`, пароль `keenetic`. Затем на роутере:
 
 ```bash
 # Скачать с GitHub свежий скрипт обновления.
@@ -248,6 +292,23 @@ sh /tmp/pokazat-vypusk.sh aarch64
 ```bash
 # Сохранить архив Entware в папку «Загрузки».
 curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64-k3.10/installer/aarch64-installer.tar.gz
+```
+
+Скачать архив Entware скриптом проекта:
+
+```bash
+# Скачать с GitHub скрипт загрузки установщика Entware.
+curl -fsSL -o /tmp/skachat-ustanovshchik-entware.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh
+```
+
+```bash
+# Разрешить запуск.
+chmod 755 /tmp/skachat-ustanovshchik-entware.sh
+```
+
+```bash
+# Скачать архив Entware для роутера ARM в папку «Загрузки».
+sh /tmp/skachat-ustanovshchik-entware.sh aarch64
 ```
 
 На Windows архив Entware скачивают в браузере. Вход в оболочку командой `ssh -p 222 root@192.168.2.1` на Windows тоже работает.
