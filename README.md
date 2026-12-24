@@ -8,9 +8,9 @@
 
 [https://github.com/Devkvf/Netcraze-Entware-3X-ui-all](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all)
 
-Клонировать проект на компьютер не нужно. Скрипт установки скачивают с GitHub и запускают уже внутри оболочки Entware.
+Клонировать проект на компьютер не нужно. Скрипт подготовки сначала кладут на флешку, затем внутри Entware скачивают скрипт установки панели с GitHub.
 
-Сначала идите по разделу «Первичная установка»: шаги 1–10 сверху вниз, без пропусков. Раздел «Обновление панели» нужен позже, когда панель уже стоит. Подробные нажатия в меню роутера собраны в [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md). Разбор каждой команды — в [description.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/description.md).
+Сначала идите по разделу «Первичная установка»: шаги 1–11 сверху вниз, без пропусков. Раздел «Обновление панели» нужен позже, когда панель уже стоит. Подробные нажатия в меню роутера собраны в [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md). Разбор каждой команды — в [description.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/description.md).
 
 ## Что понадобится
 
@@ -42,7 +42,7 @@
 
 Команду копируют целиком, вставляют в терминал и нажимают Enter. Следующую команду набирают только после того, как предыдущая закончилась и снова появилось приглашение.
 
-На компьютере приглашение обычно заканчивается знаком `%` или `$`. После входа на роутер приглашение выглядит как `~ #`. Команды шагов 1–8 первичной установки набирают на компьютере. Команды шага 9 набирают уже на роутере, после `~ #`. Команды раздела «Обновление панели» тоже набирают на роутере, после `~ #`.
+На компьютере приглашение обычно заканчивается знаком `%` или `$`. После входа на роутер приглашение выглядит как `~ #`. Команды шагов 1–8 первичной установки набирают на компьютере. Команды шагов 9 и 10 набирают уже на роутере, после `~ #`. Команды раздела «Обновление панели» тоже набирают на роутере, после `~ #`.
 
 ## Первичная установка
 
@@ -157,7 +157,7 @@ ssh -p 222 root@192.168.2.1
 
 Затем введите пароль `keenetic` и нажмите Enter. Символы пароля на экране не видны.
 
-Если вход удался, приглашение станет `~ #`. Дальше команды шага 9 набирают уже здесь, на роутере.
+Если вход удался, приглашение станет `~ #`. Дальше команды шагов 9 и 10 набирают уже здесь, на роутере.
 
 Если появился текст `WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED`, закройте это окно. На компьютере выполните:
 
@@ -168,23 +168,49 @@ ssh-keygen -R '[192.168.2.1]:222'
 
 Затем снова выполните `ssh -p 222 root@192.168.2.1`, ответьте `yes` и введите пароль `keenetic`.
 
-### Шаг 9. Поставить панель
+### Шаг 9. Подготовить Entware
 
-Эти команды набирают уже внутри оболочки, когда приглашение стало `~ #`. Копируйте по одной строке. Для первой установки нужен только скрипт `ustanovit-panel.sh`.
+Эти команды набирают уже внутри оболочки, когда приглашение стало `~ #`. На чистой Entware программы `curl` ещё нет, поэтому скрипт подготовки сначала скачивают на компьютер в браузере и кладут на флешку.
 
-```bash
-# Обновить список пакетов Entware.
-opkg update
-```
+Откройте в браузере ссылку и сохраните файл как есть:
 
-Дождитесь окончания. Затем:
-
-```bash
-# Поставить сертификаты и программу curl. Без них роутер не скачает файлы с GitHub.
-opkg install ca-certificates curl
-```
+[https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh)
 
 Затем:
+
+1. Откройте «Управление» → «Накопители и устройства».
+2. Щёлкните строку тома EXT4.
+3. Положите файл `podgotovka.sh` в корень флешки. В оболочке Entware этот файл будет `/opt/podgotovka.sh`.
+
+Если `curl` уже стоит, тот же файл можно скачать сразу в оболочке:
+
+```bash
+# Создать временную папку на флешке, если её ещё нет.
+mkdir -p /opt/tmp
+```
+
+```bash
+# Скачать с GitHub скрипт подготовки.
+curl -fsSL -o /opt/tmp/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh
+```
+
+Затем запустите подготовку. Берите ту команду, которая совпадает с местом файла:
+
+```bash
+# Запустить подготовку, если файл лежит в корне флешки.
+sh /opt/podgotovka.sh
+```
+
+```bash
+# Запустить подготовку, если файл скачан во временную папку.
+sh /opt/tmp/podgotovka.sh
+```
+
+Скрипт сам выполнит `opkg update` и поставит `ca-certificates` и `curl`. Дождитесь строки «Подготовка завершена.» После неё можно ставить панель.
+
+### Шаг 10. Поставить панель
+
+Эти команды набирают уже внутри оболочки, когда приглашение стало `~ #`. Копируйте по одной строке. Сначала должен быть выполнен шаг 9. Для установки панели нужен скрипт `ustanovit-panel.sh`.
 
 ```bash
 # Создать временную папку на флешке, если её ещё нет.
@@ -221,7 +247,7 @@ sh /opt/tmp/ustanovit-panel.sh
 sh /opt/tmp/ustanovit-panel.sh v3.13.0
 ```
 
-### Шаг 10. Открыть панель
+### Шаг 11. Открыть панель
 
 В браузере откройте:
 
@@ -319,7 +345,7 @@ sh /opt/etc/x-ui/obnovit.sh v3.13.0
 | В журнале OPKG архитектура не `aarch64` | На флешке чужой архив. Разметьте флешку заново и положите `aarch64-installer.tar.gz`. |
 | `ssh` пишет, что ключ изменился | Выполните `ssh-keygen -R '[192.168.2.1]:222'` и войдите снова. |
 | Пароль `keenetic` не подходит | Вы входите в оболочку Entware, не на страницу панели. Пароль панели сюда не подходит. |
-| `curl: not found` | Сначала выполните `opkg update` и `opkg install ca-certificates curl`. |
+| `curl: not found` | Сначала выполните шаг 9: положите на флешку `podgotovka.sh` и запустите `sh /opt/podgotovka.sh`. |
 | Скрипт пишет `Ошибка на шаге N.` | Прочитайте текст ошибки в том же терминале. До остановки панели старая версия остаётся включённой. |
 | Браузер ругается на сертификат панели | Это ожидаемо. Продолжите переход на сайт и войдите `admin` / `baklajan`. |
 
@@ -333,7 +359,8 @@ sh /opt/etc/x-ui/obnovit.sh v3.13.0
 | [description.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/description.md) | Подробный разбор файлов и команд. |
 | [docs/01-operator-router-i-fleshka.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/01-operator-router-i-fleshka.md) | Подробные нажатия в меню роутера до входа в Entware. |
 | [docs/arhitektury.md](https://github.com/Devkvf/Netcraze-Entware-3X-ui-all/blob/cursor/entware-3xui-installer/docs/arhitektury.md) | Какой архив Entware и какой файл панели брать для процессора роутера. |
-| [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh) | Ставит панель внутри Entware. Для первой установки нужен только он. |
+| [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/podgotovka.sh) | Готовит чистую Entware: обновляет список пакетов и ставит сертификаты и `curl`. |
+| [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/ustanovit-panel.sh) | Ставит панель внутри Entware после подготовки. |
 | [scripts/obnovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/obnovit-panel.sh) | Обновляет уже стоящую панель. |
 | [scripts/pokazat-vypusk.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/pokazat-vypusk.sh) | Показывает последний выпуск 3X-UI. Для обычной установки не обязателен. |
 | [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/cursor/entware-3xui-installer/scripts/skachat-ustanovshchik-entware.sh) | Скачивает архив Entware командой. Для обычной установки достаточно ссылки в браузере. |
