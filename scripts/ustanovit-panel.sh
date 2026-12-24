@@ -1,10 +1,10 @@
 #!/bin/sh
 # Ставит последний выпуск 3X-UI в Entware на флешке.
 # Файл на GitHub:
-#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/ustanovit-panel.sh
 # Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
 # Логин root, пароль keenetic.
-#   curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
+#   curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/ustanovit-panel.sh
 #   chmod 755 /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh
 #   sh /opt/tmp/ustanovit-panel.sh v3.13.0

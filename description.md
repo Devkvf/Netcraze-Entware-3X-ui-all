@@ -16,11 +16,11 @@
 
 | Где выполняется | Файл на GitHub | Что делает | Чего не делает |
 | --- | --- | --- | --- |
-| Роутер, SSH порт 222 | [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh) | Обновляет список пакетов и ставит `ca-certificates` и `curl` | Не ставит панель и не скачивает её архив |
-| Роутер, SSH порт 222 | [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh) | Ставит панель в Entware и приспосабливает её к флешке | Не ставит Entware и не размечает флешку |
-| Роутер, SSH порт 222 | [scripts/obnovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh) | Заменяет программы панели и Xray на выбранный выпуск | Не трогает базу, сертификат, правила и аппаратный идентификатор |
-| Компьютер, по желанию | [scripts/pokazat-vypusk.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/pokazat-vypusk.sh) | Печатает последний выпуск 3X-UI и имя архива | Ничего не ставит на роутер |
-| Компьютер, по желанию | [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/skachat-ustanovshchik-entware.sh) | Скачивает архив Entware на компьютер | Не создаёт папку `install` и не запускает установку |
+| Роутер, SSH порт 222 | [scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/podgotovka.sh) | Обновляет список пакетов и ставит `ca-certificates` и `curl` | Не ставит панель и не скачивает её архив |
+| Роутер, SSH порт 222 | [scripts/ustanovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/ustanovit-panel.sh) | Ставит панель в Entware и приспосабливает её к флешке | Не ставит Entware и не размечает флешку |
+| Роутер, SSH порт 222 | [scripts/obnovit-panel.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/obnovit-panel.sh) | Заменяет программы панели и Xray на выбранный выпуск | Не трогает базу, сертификат, правила и аппаратный идентификатор |
+| Компьютер, по желанию | [scripts/pokazat-vypusk.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/pokazat-vypusk.sh) | Печатает последний выпуск 3X-UI и имя архива | Ничего не ставит на роутер |
+| Компьютер, по желанию | [scripts/skachat-ustanovshchik-entware.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/skachat-ustanovshchik-entware.sh) | Скачивает архив Entware на компьютер | Не создаёт папку `install` и не запускает установку |
 
 ## Дерево
 
@@ -129,7 +129,7 @@ ssh -p 222 root@192.168.2.1
 
 ```bash
 # Скачать с GitHub скрипт подготовки Entware.
-curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/podgotovka.sh
 ```
 
 ```bash
@@ -137,7 +137,7 @@ curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/N
 scp -P 222 ~/Downloads/podgotovka.sh root@192.168.2.1:/opt/podgotovka.sh
 ```
 
-Либо файл кладут в корень флешки через «Управление» → «Накопители и устройства». В оболочке он будет `/opt/podgotovka.sh`. Прямая ссылка для браузера: [https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh).
+Либо файл кладут в корень флешки через «Управление» → «Накопители и устройства». В оболочке он будет `/opt/podgotovka.sh`. Прямая ссылка для браузера: [https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/podgotovka.sh](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/podgotovka.sh).
 
 На роутере, после `~ #`:
 
@@ -168,7 +168,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт подготовки.
-curl -fsSL -o /opt/tmp/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
+curl -fsSL -o /opt/tmp/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/podgotovka.sh
 ```
 
 ```bash
@@ -187,7 +187,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт установки панели.
-curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/ustanovit-panel.sh
 ```
 
 | Часть строки | Что это |
@@ -195,7 +195,7 @@ curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devk
 | `curl` | Программа скачивания файла |
 | `-fsSL` | Скачать тихо, но показать ошибку, если ссылка не открылась, и пройти перенаправления GitHub |
 | `-o /opt/tmp/ustanovit-panel.sh` | Куда сохранить файл на флешке |
-| длинная ссылка | Адрес скрипта в этом публичном репозитории, коммит `f705243` |
+| длинная ссылка | Адрес скрипта в этом публичном репозитории, коммит `67f5f8e` |
 
 ```bash
 # Разрешить запуск скачанного файла.
@@ -228,7 +228,7 @@ sh /opt/tmp/ustanovit-panel.sh
 
 ```bash
 # Скачать с GitHub свежий скрипт обновления.
-curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
+curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/obnovit-panel.sh
 ```
 
 ```bash
@@ -274,7 +274,7 @@ sh /opt/etc/x-ui/obnovit.sh
 
 ```bash
 # Скачать с GitHub скрипт показа выпуска.
-curl -fsSL -o /tmp/pokazat-vypusk.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/pokazat-vypusk.sh
+curl -fsSL -o /tmp/pokazat-vypusk.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/pokazat-vypusk.sh
 ```
 
 ```bash
@@ -298,7 +298,7 @@ curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64
 
 ```bash
 # Скачать с GitHub скрипт загрузки установщика Entware.
-curl -fsSL -o /tmp/skachat-ustanovshchik-entware.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/skachat-ustanovshchik-entware.sh
+curl -fsSL -o /tmp/skachat-ustanovshchik-entware.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/skachat-ustanovshchik-entware.sh
 ```
 
 ```bash
@@ -334,7 +334,7 @@ root@192.168.2.1's password:
 
 BusyBox v1.38.0 (2026-05-13 02:19:59 UTC) built-in shell (ash)
 
-~ # curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
+~ # curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/obnovit-panel.sh
 ~ # chmod 755 /opt/etc/x-ui/obnovit.sh
 ~ # sh /opt/etc/x-ui/obnovit.sh
 Обновление панели 3X-UI.
@@ -409,4 +409,4 @@ Migration done!
 ~ #
 ```
 
-По этому выводу видно, что панель была 3.12.0, GitHub отдал 3.13.0, архив `x-ui-linux-arm64.tar.gz` скачался, страница ответила `200` со второй попытки, а идентификатор и правила совпали. Снимок страницы: [docs/obnovlenie-3.12.0-3.13.0.jpg](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/docs/obnovlenie-3.12.0-3.13.0.jpg).
+По этому выводу видно, что панель была 3.12.0, GitHub отдал 3.13.0, архив `x-ui-linux-arm64.tar.gz` скачался, страница ответила `200` со второй попытки, а идентификатор и правила совпали. Снимок страницы: [docs/obnovlenie-3.12.0-3.13.0.jpg](https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/docs/obnovlenie-3.12.0-3.13.0.jpg).

@@ -40,7 +40,7 @@ curl -fL -o ~/Downloads/aarch64-installer.tar.gz https://bin.entware.net/aarch64
 
 ```bash
 # Скачать с GitHub скрипт подготовки Entware.
-curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/podgotovka.sh
+curl -fL -o ~/Downloads/podgotovka.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/podgotovka.sh
 ```
 
 ```bash
@@ -64,7 +64,7 @@ mkdir -p /opt/tmp
 
 ```bash
 # Скачать с GitHub скрипт установки панели.
-curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/ustanovit-panel.sh
+curl -fsSL -o /opt/tmp/ustanovit-panel.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/ustanovit-panel.sh
 ```
 
 ```bash
@@ -81,7 +81,7 @@ sh /opt/tmp/ustanovit-panel.sh
 
 ```bash
 # Скачать с GitHub свежий скрипт обновления панели.
-curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
+curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/obnovit-panel.sh
 ```
 
 ```bash

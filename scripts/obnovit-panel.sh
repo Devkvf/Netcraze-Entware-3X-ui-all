@@ -6,10 +6,10 @@
 # Кнопку «Обновить» на странице панели не нажимают.
 # В терминале печатает каждый шаг. Ошибка шага тоже печатается сюда.
 # Файл на GitHub:
-#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
+#   https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/obnovit-panel.sh
 # Запуск уже внутри Entware, после входа: ssh -p 222 root@192.168.2.1
 # Логин root, пароль keenetic.
-#   curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/f705243/scripts/obnovit-panel.sh
+#   curl -fsSL -o /opt/etc/x-ui/obnovit.sh https://raw.githubusercontent.com/Devkvf/Netcraze-Entware-3X-ui-all/67f5f8e/scripts/obnovit-panel.sh
 #   chmod 755 /opt/etc/x-ui/obnovit.sh
 #   sh /opt/etc/x-ui/obnovit.sh
 #   sh /opt/etc/x-ui/obnovit.sh v3.13.0
